@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림책 리터칭 및 AI 도입 검토 보고</title>
+<style>
+:root{--blue:#0064ff;--ink:#182334;--muted:#596779;--line:#dfe5ed;--soft:#f3f7fc;--bg:#edf1f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.65;word-break:keep-all}main{max-width:940px;margin:30px auto;padding:40px 46px;background:white;border:1px solid var(--line);border-radius:12px}header{border-bottom:2px solid var(--ink);padding-bottom:17px;margin-bottom:20px}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:800;color:var(--blue);margin:0 0 7px}h1{font-size:27px;line-height:1.3;letter-spacing:-1px;margin:0 0 7px}header p{margin:0;color:var(--muted);font-size:12px}.summary{border-left:3px solid var(--blue);background:var(--soft);padding:12px 16px;margin-bottom:22px;font-size:14px}.summary strong{color:var(--blue)}section{margin:18px 0}h2{font-size:16px;letter-spacing:-.3px;line-height:1.4;margin:0 0 8px;display:flex;gap:10px;align-items:baseline}.num{color:var(--blue);font-weight:800;font-size:12px;letter-spacing:.5px}p{margin:5px 0}ul{padding-left:19px;margin:5px 0}li{padding-left:2px;margin:2px 0}.roles{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;margin:10px 0}.role{border:1px solid var(--line);padding:8px 12px;border-radius:6px}.role b{display:block;font-size:13px}.role small{display:block;color:var(--muted);font-size:12px}.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:7px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.two section{margin:0}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead th{background:var(--soft);font-size:12px;font-weight:700}tbody th{font-weight:600}td.amount{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}.metric{border:1px solid var(--line);padding:9px 12px;border-radius:6px}.metric small{display:block;font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:19px;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.6px}.metric span{font-size:11px;color:var(--muted)}.conclusion{border-top:1px solid var(--line);padding-top:13px;margin-bottom:0}.conclusion p{font-size:13px}footer{margin-top:18px;border-top:1px solid var(--line);padding-top:9px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.3px}
+@media(max-width:650px){main{margin:0;border:0;border-radius:0;padding:24px 20px}h1{font-size:23px}.two,.roles,.metrics{grid-template-columns:1fr}.two{gap:18px}.metric strong{font-size:18px}th,td{padding:6px 5px}body{font-size:13px}}
+@page{size:A4;margin:13mm 14mm}@media print{body{background:white;font-size:11px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{margin:0;padding:0;max-width:none;border:0;border-radius:0}header{padding-bottom:10px;margin-bottom:12px}h1{font-size:23px}.summary{padding:9px 12px;margin-bottom:12px;font-size:12px}section{margin:13px 0;break-inside:avoid}h2{font-size:14px;margin-bottom:5px}.roles{margin:7px 0}.role{padding:5px 9px}.role b{font-size:11px}.role small,.note{font-size:10px}.two{gap:18px}table{font-size:11px}thead th{font-size:10px}th,td{padding:5px 8px}.metric{padding:6px 9px}.metric strong{font-size:16px}.metric small,.metric span{font-size:10px}.metrics{margin:8px 0 4px}.conclusion{padding-top:8px}.conclusion p{font-size:11px}footer{margin-top:12px;padding-top:6px}}
+
+.calc-section{margin-top:24px}.calc{border:1px solid var(--line);border-radius:10px;padding:20px;margin:10px 0 16px;background:#fff}.calc h3{font-size:15px;margin:0 0 6px;letter-spacing:-.25px}.calc-intro{font-size:12px;color:var(--muted);margin:0 0 16px}.calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}.controls{display:grid;gap:15px}.control label,.control-title{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;font-weight:650}.control output{font-size:14px;color:var(--blue);font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--blue);cursor:pointer}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;line-height:1.4}.segments{display:flex;border:1px solid var(--line);border-radius:7px;padding:3px;gap:3px;background:var(--soft);margin-top:7px}.segments label{flex:1;position:relative;display:block;cursor:pointer;text-align:center}.segments input{position:absolute;opacity:0;width:1px;height:1px}.segments span{display:block;padding:7px 6px;border-radius:5px;font-size:12px;font-weight:650;color:var(--muted)}.segments input:checked+span{background:white;color:var(--blue);box-shadow:0 1px 4px #18233418}.segments input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}.results{background:var(--soft);padding:15px 17px;border-radius:8px;display:flex;flex-direction:column;gap:9px}.result-hero small{display:block;font-size:11px;color:var(--muted)}.result-hero strong{display:block;font-size:28px;line-height:1.45;color:var(--ink);letter-spacing:-1px;font-variant-numeric:tabular-nums}.result-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:8px;font-size:12px}.result-line b{font-variant-numeric:tabular-nums;white-space:nowrap}.meter{height:9px;background:#dce4f0;border-radius:10px;overflow:hidden}.meter span{display:block;width:0;height:100%;background:var(--blue);border-radius:10px;transition:width .16s ease}.warning{font-size:11px;color:#a34216;margin:0}.warning:empty{display:none}.plan-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.plan-card{border:1px solid var(--line);border-radius:7px;padding:12px}.plan-card strong{font-size:17px;display:block}.plan-card small{color:var(--muted);font-size:11px;display:block}.calc .note{margin-top:12px}.calc-table{margin:12px 0 0}.calc-table td:nth-child(n+2),.calc-table th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}.calc-table th:first-child{white-space:nowrap}.print-state{display:none}.calc .toggle{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:650}.calc .toggle input{accent-color:var(--blue)}
+@media(max-width:650px){.calc-layout{grid-template-columns:1fr;gap:16px}.calc{padding:15px}.result-hero strong{font-size:24px}.calc-table{font-size:11px}.calc-table th,.calc-table td{padding:6px 4px}}
+@media print{.calc-section{break-inside:auto;break-before:page}.calc{break-inside:avoid;padding:12px;margin-bottom:10px}.calc-layout{gap:15px}.calc h3{font-size:13px}.calc-intro{margin-bottom:8px}.controls{gap:7px}.control input[type=range],.range-labels,.segments,.toggle{display:none!important}.control label{font-size:11px}.control output{font-size:12px}.control-title{font-size:11px}.print-state{display:inline;color:var(--blue);font-weight:700}.result-hero strong{font-size:22px}.results{padding:10px 12px;gap:6px}.result-line{font-size:11px;padding-top:5px}.calc .note{margin-top:7px}.plan-card{padding:8px}.plan-card strong{font-size:14px}}
+
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">AFFINITY UNIVERSE / INTERNAL REPORT</p><h1>그림책 리터칭 및 AI 도입 검토</h1><p>2026.12.04 &nbsp; | &nbsp; 협업 방식 · 일러스트 리터칭 · 오타 검수 · 도입 비용</p></header>
+<div class="summary"><strong>핵심 결론</strong> &nbsp; 기존 단일 .af 파일 및 Google Drive 관리 방식은 유지하고, 동시 편집 환경 구축보다는 AI를 활용한 본문 리터칭과 검수 시간 단축에 집중하는 것이 효율적임.</div>
+<section><h2><span class="num">01</span> 협업 관리 및 동시 편집 미도입 근거</h2>
+<div class="roles"><div class="role"><b>표지</b><small>1페이지 · 표지 담당자</small></div><div class="role"><b>판권지</b><small>1페이지 · 행정 담당자</small></div><div class="role"><b>본문</b><small>다수 페이지 · 리터칭 담당자 중심</small></div></div>
+<ul><li>표지와 판권지는 각각 1페이지에 해당하는 제한적인 작업인 반면, 본문은 여러 페이지에 걸친 연속적인 리터칭이 핵심이므로 동일 파일의 동시 편집 필요성이 낮음.</li><li>Affinity는 Figma 방식의 실시간 공동 편집을 공식 지원하지 않음. 여러 담당자가 동일 파일을 동시에 수정·저장할 경우 덮어쓰기, 동기화 충돌 및 파일 손상 위험이 발생할 수 있음.</li><li>담당자별 파일 분리와 Books 도입은 파일 생성·관리·취합에 추가 공수가 발생하므로 제외. 사전 준비는 병행하되 실제 원본 수정은 담당자 간 순차적으로 진행.</li><li>판권지는 ISBN 발급 및 바코드 준비 등 외부 행정 절차가 수반되므로 기존 담당자가 유지·처리.</li></ul>
+</section>
+<div class="two">
+<section><h2><span class="num">02</span> 일러스트 리터칭 — Canva AI</h2><ul><li>구도, 색감 및 시각적 완성도 개선 시안 생성.</li><li>편집 가능한 벡터 소품·배경 생성 및 특정 영역 부분 리터칭.</li><li>학생 원본의 개성을 유지하며 디자이너가 최종 반영.</li></ul><p class="note">일반 생성형 이미지 편집 결과는 픽셀 기반이므로 기존 벡터 레이어의 완전 자동 수정에는 한계가 있음.</p></section>
+<section><h2><span class="num">03</span> 오타 검수 — Claude MCP</h2><ul><li>전체 페이지의 오타, 맞춤법, 띄어쓰기 검수.</li><li>검수 결과의 Affinity 원본 직접 반영 검토.</li><li>기존 벡터의 위치·크기·색상 조정 및 반복 편집 자동화 보조.</li></ul><p class="note">MCP는 베타 단계로 한국어 텍스트 추출·수정 및 원본 보존 여부에 대한 실무 검증이 필요함.</p></section>
+</div>
+<section><h2><span class="num">04</span> AI 도구 및 예상 비용</h2>
+<table><thead><tr><th scope="col">도구</th><th scope="col">주요 역할</th><th scope="col" style="text-align:right">월 비용</th><th scope="col" style="text-align:right">연간 환산</th></tr></thead><tbody><tr><th scope="row">Canva Business</th><td>일러스트 리터칭</td><td class="amount">약 11,583원</td><td class="amount">139,000원</td></tr><tr><th scope="row">Claude Pro</th><td>오타 검수 및 편집 자동화</td><td class="amount">약 30,000원</td><td class="amount">약 360,000원</td></tr><tr><th scope="row">합계</th><td>각 1인 계정</td><td class="amount"><b>약 41,600원</b></td><td class="amount"><b>약 499,000원</b></td></tr></tbody></table>
+<div class="metrics"><div class="metric"><small>권당 Canva AI 배분 원가</small><strong>1,700~2,600원</strong><span>일반 리터칭 기준</span></div><div class="metric"><small>월 예상 제작 권수</small><strong>4~6권</strong><span>기본 AI 사용량 기준</span></div><div class="metric"><small>권당 통합 구독 원가</small><strong>약 8,300원</strong><span>월 5권 제작 가정</span></div></div>
+<p class="note">※ 15~20페이지 그림책, 각 AI 계정 1개 기준. Canva 연간 결제, Claude 월간 결제($20, 예산 환율 1달러=1,500원) 적용. 권당 금액은 실제 건별 결제가 아닌 구독료 배분 추정치이며, 재생성 횟수·모델·실제 차감량·세금·추가 구매에 따라 달라질 수 있음. 실사용 크레딧 및 품질은 미검증 상태임.</p></section>
+
+<section class="calc-section" aria-labelledby="calc-heading">
+<h2 id="calc-heading"><span class="num">04-1</span> AI 비용 시뮬레이션</h2>
+<p class="note">슬라이더를 조절하면 권당 AI 사용량, 예상 제작 가능 권수, 월 구독료 및 권당 비용이 즉시 변경됩니다. 아래 사용량은 이전 보고에서 적용한 예산 산정용 환산 모델이며 공식 크레딧 단위가 아닙니다.</p>
+<div class="calc" id="subscription-calc">
+<h3>01. 요금제 및 인원별 구독 비용</h3>
+<p class="calc-intro">Canva Pro와 Business의 구독료 및 기본 AI 사용량 비교.</p>
+<div class="calc-layout"><div class="controls">
+<div class="control"><label for="canva-users">Canva AI 사용 인원 <output id="canva-users-out">1명</output></label><input type="range" id="canva-users" min="1" max="30" step="1" value="1"><div class="range-labels"><span>1명</span><span>15명</span><span>30명</span></div></div>
+<div class="control"><div class="control-title">Canva 결제 방식 <span class="print-state" id="billing-print">연간 결제</span></div><div class="segments" role="group" aria-label="Canva 결제 방식"><label><input type="radio" name="billing" value="annual" checked><span>연간 결제</span></label><label><input type="radio" name="billing" value="monthly"><span>월간 결제</span></label></div></div>
+<div class="control"><label for="claude-users">Claude Pro 사용 인원 <output id="claude-users-out">1명</output></label><input type="range" id="claude-users" min="0" max="30" step="1" value="1"><div class="range-labels"><span>0명</span><span>15명</span><span>30명</span></div></div>
+<div class="control"><label for="exchange">예산 환율 (USD 1달러) <output id="exchange-out">1,500원</output></label><input type="range" id="exchange" min="1200" max="1700" step="10" value="1500"><div class="range-labels"><span>1,200원</span><span>1,700원</span></div></div>
+</div><div class="results" aria-live="polite">
+<div class="result-hero"><small>Canva Business + Claude Pro 월 구독료</small><strong id="business-total">41,583원</strong></div>
+<div class="result-line"><span>Canva Pro + Claude Pro 월 합계</span><b id="pro-total">38,250원</b></div>
+<div class="result-line"><span>Canva Business + Claude Pro 연 환산</span><b id="business-annual">499,000원</b></div>
+<div class="result-line"><span>Canva Pro + Claude Pro 연 환산</span><b id="pro-annual">459,000원</b></div>
+<div class="result-line"><span>Claude Pro 월 구독료 합계</span><b id="claude-total">30,000원</b></div>
+</div></div>
+<div class="plan-cards"><div class="plan-card"><small>Canva Pro · 선택 인원 전체 월 환산</small><strong id="pro-month">8,250원</strong><small>1인 기준 Premium 최대 200회 또는 Ultra 최대 20회 / 월</small></div><div class="plan-card"><small>Canva Business · 선택 인원 전체 월 환산</small><strong id="business-month">11,583원</strong><small>1인 기준 Premium 최대 400회 또는 Ultra 최대 40회 / 월</small></div></div>
+<p class="note">Canva Pro: 월 9,900원 / 연 99,000원. Canva Business: 월 13,900원 / 연 139,000원. Claude Pro: 월 $20/인. 앞서 보고한 요금 가정 적용(프로모션·세금·추가 구매 제외). AI 한도는 개인 계정 단위이며 팀 공유 한도로 간주하지 않음.</p>
+</div>
+<div class="calc" id="book-calc">
+<h3>02. 그림책 권당 AI 사용량 및 비용</h3>
+<p class="calc-intro">15~20페이지 그림책을 기준으로 일반 리터칭 및 고급 생성 작업의 횟수를 조정.</p>
+<div class="calc-layout"><div class="controls">
+<div class="control"><div class="control-title">Canva 요금제 <span class="print-state" id="plan-print">Business</span></div><div class="segments" role="group" aria-label="Canva 요금제"><label><input type="radio" name="plan" value="pro"><span>Canva Pro</span></label><label><input type="radio" name="plan" value="business" checked><span>Canva Business</span></label></div></div>
+<div class="control"><label for="pages">그림책 페이지 수 <output id="pages-out">18페이지</output></label><input type="range" id="pages" min="10" max="40" step="1" value="18"><div class="range-labels"><span>10페이지</span><span>40페이지</span></div></div>
+<div class="control"><label for="premium">페이지당 Premium 생성 횟수 <output id="premium-out">2회</output></label><input type="range" id="premium" min="0" max="10" step="1" value="2"><div class="range-labels"><span>0회</span><span>10회</span></div></div>
+<div class="control"><label for="ultra">권당 Ultra 생성 횟수 <output id="ultra-out">4회</output></label><input type="range" id="ultra" min="0" max="40" step="1" value="4"><div class="range-labels"><span>0회</span><span>40회</span></div></div>
+<div class="control"><label for="books">월 제작 목표 권수 (전체 팀) <output id="books-out">5권</output></label><input type="range" id="books" min="1" max="60" step="1" value="5"><div class="range-labels"><span>1권</span><span>60권</span></div></div>
+</div><div class="results" aria-live="polite">
+<div class="result-hero"><small>권당 Canva AI 사용량 배분 원가</small><strong id="ai-cost">2,201원</strong></div>
+<div class="result-line"><span>권당 생성 횟수 / 환산 사용량</span><b id="gen-units">40회 / 76단위</b></div>
+<div class="result-line"><span>1인 기본 한도 내 월 제작 가능</span><b id="capacity">5권</b></div>
+<div class="result-line"><span>팀 월 제작 가능 (계정별 권 분배)</span><b id="team-capacity">5권</b></div>
+<div class="result-line"><span>권당 1인 월 AI 한도 소모율</span><b id="share">19.0%</b></div>
+<div class="meter" role="progressbar" aria-label="권당 1인 AI 한도 소모율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="19" id="share-meter"><span id="share-bar" style="width:19%"></span></div>
+<div class="result-line"><span>선택 요금제 + Claude 월 구독료</span><b id="combined-month">41,583원</b></div>
+<div class="result-line"><span>목표 권수 기준 권당 통합 구독 원가</span><b id="combined-book">8,317원</b></div>
+<p id="capacity-warning" class="warning"></p>
+</div></div>
+<p class="note">Premium 1회=1단위, Ultra 1회=10단위로 단순 가정. 실제 모델·기능별 차감량과 한도는 다를 수 있으며, 일부 생성 기능은 별도 사용 정책이 적용될 수 있음. 배분 원가는 1인 월 구독료 × 권당 환산 사용량 ÷ 월 한도. 통합 구독 원가는 전체 월 구독료 ÷ 목표 권수로 계산하며, 두 비용을 더하지 않음. 추가 크레딧·인건비·세금은 제외함.</p>
+</div>
+<div class="calc">
+<h3>03. 리터칭 수준별 권당 사용량 비교</h3>
+<p class="calc-intro">15~20페이지, 기존 예상 작업량 기준. 위 결제 방식에 따라 배분 원가가 변경됩니다.</p>
+<table class="calc-table"><thead><tr><th>리터칭 수준</th><th>Premium</th><th>Ultra</th><th>환산 단위</th><th>Pro</th><th>Business</th></tr></thead><tbody id="scenario-body"></tbody></table>
+<p class="note">고급 리터칭은 Pro 1인 월간 기본 한도를 초과할 수 있음. 해당 금액은 선형 배분 추정치이며 추가 구매 가격을 의미하지 않음.</p>
+</div>
+</section>
+
+<section class="conclusion"><h2><span class="num">05</span> 최종 도입 방향</h2><p><b>Google Drive 및 단일 .af 파일 유지 / Canva Business 우선 도입 / Claude MCP 실무 테스트 / 판권지 담당자 유지.</b></p><p>동시 편집 시스템 구축보다 본문 리터칭의 생산성을 높이는 데 집중하고, 실제 그림책 1권을 대상으로 원본 보존 여부, 리터칭 품질, 작업 시간 단축률, AI 사용량을 검증한 후 정식 도입하는 것을 권장함.</p></section>
+<footer><span>AFFINITY UNIVERSE</span><span>AI 도입 검토 · 내부 보고용</span></footer>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), n=id=>Number($(id).value), fmt=n=>Math.round(n).toLocaleString('ko-KR'), won=n=>fmt(n)+'원';
+const plans={pro:{annual:99000,monthly:9900,cap:200},business:{annual:139000,monthly:13900,cap:400}};
+const scenarios=[['간단',15,20,0,0],['일반',30,40,3,5],['고급',30,40,15,20]];
+function set(id,value){$(id).textContent=value;}
+function update(){
+const billing=document.querySelector('input[name=billing]:checked').value, plan=document.querySelector('input[name=plan]:checked').value;
+const canva=n('canva-users'), claude=n('claude-users'), exchange=n('exchange'), pages=n('pages'), premium=n('premium'), ultra=n('ultra'), books=n('books');
+const price=k=>billing==='annual'?plans[k].annual/12:plans[k].monthly;
+const claudeMonthly=20*exchange*claude, proMonthly=price('pro')*canva, businessMonthly=price('business')*canva;
+const combined=price(plan)*canva+claudeMonthly, units=pages*premium+ultra*10, cap=plans[plan].cap, ratio=100*units/cap;
+const capacity=units?Math.floor(cap/units):Infinity, totalCapacity=capacity*canva;
+for(const [id,value] of Object.entries({'canva-users-out':canva+'명','claude-users-out':claude+'명','exchange-out':won(exchange),'pages-out':pages+'페이지','premium-out':premium+'회','ultra-out':ultra+'회','books-out':books+'권','billing-print':billing==='annual'?'연간 결제':'월간 결제','plan-print':plan==='pro'?'Pro':'Business','business-total':won(businessMonthly+claudeMonthly),'pro-total':won(proMonthly+claudeMonthly),'business-annual':won((businessMonthly+claudeMonthly)*12),'pro-annual':won((proMonthly+claudeMonthly)*12),'claude-total':won(claudeMonthly),'pro-month':won(proMonthly),'business-month':won(businessMonthly),'ai-cost':won(price(plan)*units/cap),'gen-units':fmt(pages*premium+ultra)+'회 / '+fmt(units)+'단위','capacity':units?fmt(capacity)+'권':'제한 없음*','team-capacity':units?fmt(totalCapacity)+'권':'제한 없음*','share':ratio.toFixed(1)+'%','combined-month':won(combined),'combined-book':won(combined/books)})){set(id,value);}
+$('share-bar').style.width=Math.min(100,ratio)+'%';$('share-bar').style.background=ratio>100?'#b45309':'var(--blue)';$('share-meter').setAttribute('aria-valuenow',String(Math.min(100,ratio)));
+set('capacity-warning',units===0?'* AI 생성 사용량이 0인 경우에 한함.':capacity===0?'권당 예상 사용량이 1인 기본 한도를 초과합니다. 별도 추가 사용 또는 작업량 조정 필요.':books>totalCapacity?'월 제작 목표가 기본 AI 한도 내 예상 처리량을 초과합니다. 추가 사용 비용은 계산에 포함되지 않습니다.':'');
+$('scenario-body').innerHTML=scenarios.map(([label,p0,p1,u0,u1])=>{const a=p0+u0*10,b=p1+u1*10;const range=(x,y)=>x===y?fmt(x):fmt(x)+'~'+fmt(y);const cost=k=>range(price(k)*a/plans[k].cap,price(k)*b/plans[k].cap)+'원';return '<tr><th scope="row">'+label+'</th><td>'+range(p0,p1)+'회</td><td>'+range(u0,u1)+'회</td><td>'+range(a,b)+'</td><td>'+cost('pro')+'</td><td>'+cost('business')+'</td></tr>';}).join('');
+}
+for(const el of document.querySelectorAll('.calc input')){el.addEventListener('input',update);el.addEventListener('change',update);}
+update();
+})();
+</script>
+</body></html>
